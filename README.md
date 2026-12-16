@@ -54,8 +54,6 @@ This project unlocks the SP-404MKII's hidden DJ controller mode (via SysEx) on i
 SP404-djayPro-iOS-Bridge/
 ├── README.md
 ├── LICENSE
-├── docs/
-│   └── images/                                      # Screenshots & workflow GIF
 ├── mapping/
 │   └── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # MIDI mapping for djay Pro
 ├── aum/
