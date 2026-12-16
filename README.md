@@ -97,8 +97,9 @@ The `.aumproj` file already includes all MIDI routing and StreamByter scripts sh
 
 You can automate launching the AUM session and switching to djay Pro using the built-in **Shortcuts** app on iPadOS / iOS:
 
-1. Create a new shortcut (e.g., `SP404todjay`) with the following 3 actions:
-   - **Open File:** Select `SP-404MKII_djayPro_Bridge.aumproj` and choose **AUM** as the app (turn off *Show "Open In" Menu*).
+1. Create a new shortcut (e.g., `SP404todjay`) with the following 4 actions:
+   - **File:** Select `SP-404MKII_djayPro_Bridge.aumproj`.
+   - **Open File:** Open the selected file in **AUM**.
    - **Wait:** `5 seconds` (gives you time to tap **Yes** on AUM's `Open session?` confirmation dialog).
    - **Open App:** Select **djay**.
 2. Add the shortcut to your Home Screen for one-tap startup.
@@ -106,8 +107,9 @@ You can automate launching the AUM session and switching to djay Pro using the b
 #### Shortcut Actions
 ![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
-#### Launch Demo
+> *Note:* The Shortcuts app may display the file name as `.aumproj.aumproj`; this is a display quirk and does not affect operation.
 
+#### Launch Demo
 ![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### Returning to Sampler Mode (Exit DJ Mode)
@@ -202,8 +204,9 @@ SP404-djayPro-iOS-Bridge/
 
 iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セッションの読み込みから djay Pro の起動までをホーム画面から 1 タップで行えます。
 
-1. 新規ショートカット（例：`SP404todjay`）を作成し、以下の 3 つのアクションを並べます。
-   - **ファイルを開く:** `SP-404MKII_djayPro_Bridge.aumproj` を指定し、開くアプリに **AUM** を選択（「“次の方法で開く”メニューを表示」はオフ）。
+1. 新規ショートカット（例：`SP404todjay`）を作成し、以下の 4 つのアクションを並べます。
+   - **ファイル:** `SP-404MKII_djayPro_Bridge.aumproj` を指定。
+   - **ファイルを開く:** 指定したファイルを **AUM** で開く。
    - **待機:** `5秒`（AUM 起動時に表示される `Open session?` ダイアログで **Yes** をタップするための猶予時間です）。
    - **App を開く:** **djay** を選択。
 2. 作成したショートカットをホーム画面に追加すれば、ワンタップで起動できます。
@@ -211,8 +214,9 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 #### ショートカット構成画面
 ![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
-#### 起動デモ
+> ※ ショートカット上ではファイル名が `.aumproj.aumproj` と表示されることがありますが、表示上の問題で動作には影響しません。
 
+#### 起動デモ
 ![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### サンプラーモードへの復帰（DJ モード終了）
