@@ -186,7 +186,7 @@ SP404-djayPro-iOS-Bridge/
 
 | AUM セッション画面（`DJ ENTER` / `DJ EXIT`） | AUM MIDI Routing 配線図 |
 | :---: | :---: |
-| ![AUM Session](./docs/images/aum_session.png) | ![AUM MIDI Routing](./docs/images/aum_midi_routing.png) |
+| ![AUM Session](./docs/images/IMG_0269.png) | ![AUM MIDI Routing](./docs/images/IMG_0270.png) |
 
 - **Channel 1 (`StreamByter @M1:1`):** `SP-404MKII` → `StreamByter @M1:1` → `SP-404MKII`（DJ モード切替 SysEx・独自 LED 制御）
 - **Channel 2 (`StreamByter (Instrument) @M2:1`):** `SP-404MKII` → `StreamByter @M2:1` → `'AUM' Source`（VALUE ノブによる選曲スクロール）
