@@ -1,0 +1,19 @@
+# StreamByter - Audeonic Apps
+# SP-404MKII VALUE Knob to djay Pro Library Scroll Converter (AUM Channel 2: StreamByter @M2:1)
+# Routing: SP-404MKII -> StreamByter (Instrument) @M2:1 -> 'AUM' Source
+
+# Convert VALUE knob (Ch16 CC14 = BF 0E) to libraryDown / libraryUp pulses
+IF M0 == BF 0E
+    IF M2 == 00
+        # Move down (Ch16 CC100 = 0x64)
+        SND BF 64 7F
+        SND BF 64 00 +D10
+    ELSE
+        # Move up (Ch16 CC101 = 0x65)
+        SND BF 65 7F
+        SND BF 65 00 +D10
+    END
+END
+
+# Block all other messages to prevent double triggers with direct SP-404MKII mapping
+BLOCK
