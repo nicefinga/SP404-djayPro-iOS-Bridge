@@ -1,0 +1,366 @@
+# StreamByter - Audeonic Apps
+# SP-404MKII DJ Mode SysEx & Custom LED Controller (AUM Channel 1: StreamByter @M1:1)
+# Routing: SP-404MKII -> StreamByter @M1:1 -> SP-404MKII
+
+# Enter DJ Mode and initialize all LEDs on session load
+IF LOAD
+    SET Q0 DJ_ENTER +BUTTON
+    SET Q1 DJ_EXIT +BUTTON
+    ASS G0 = 00
+    ASS G1 = 00
+    ASS G2 = 1F
+    ASS G3 = 1F
+    ASS G4 = 00
+    ASS G5 = 00
+    ASS G6 = 00
+    ASS G7 = 00
+    SND F0 00 20 7F 00 F7 +D100
+    SND F0 00 20 7F 01 F7 +D150
+    SND F0 00 20 7F 19 F7 +D200
+    SND F0 7D 7F 00 F7 +I +D350
+END
+
+# Handle Q0 (DJ_ENTER) and Q1 (DJ_EXIT) UI buttons
+IF M0 == F0 7D 01
+    # Q0: DJ_ENTER - Re-enter DJ Mode and initialize LEDs
+    IF M3 == 00
+        IF Q0 > 00
+            ASS G0 = 00
+            ASS G1 = 00
+            ASS G2 = 1F
+            ASS G3 = 1F
+            ASS G4 = 00
+            ASS G5 = 00
+            ASS G6 = 00
+            SND F0 00 20 7F 00 F7 +D100
+            SND F0 00 20 7F 01 F7 +D150
+            SND F0 00 20 7F 19 F7 +D200
+            SND F0 7D 7F 00 F7 +I +D350
+        END
+    END
+    # Q1: DJ_EXIT - Exit DJ Mode and return to Sampler Mode
+    IF M3 == 01
+        IF Q1 > 00
+            ASS G6 = 00
+            SND BF 0C 00 +D10
+            SND BF 0D 00 +D15
+            SND BF 15 00 +D20
+            SND BF 16 00 +D40
+            SND BF 17 00 +D60
+            SND BF 18 00 +D80
+            SND F0 00 20 7F 02 F7 +D120
+            SND F0 00 20 7F 12 F7 +D180
+        END
+    END
+    BLOCK
+END
+
+# --- CUE LED Control (Deck 1: G0 / Deck 2: G1) ---
+IF M0 == B0 15
+    IF M2 > 00
+        ASS G0 = 11
+        SND B0 15 11
+    END
+    IF M2 == 00
+        IF G0 == 11
+            SND B0 15 11 +D10
+        END
+        IF G0 == 00
+            SND B0 15 00 +D10
+        END
+    END
+    BLOCK
+END
+
+IF M0 == B1 15
+    IF M2 > 00
+        ASS G1 = 11
+        SND B1 15 11
+    END
+    IF M2 == 00
+        IF G1 == 11
+            SND B1 15 11 +D10
+        END
+        IF G1 == 00
+            SND B1 15 00 +D10
+        END
+    END
+    BLOCK
+END
+
+# Clear Start Point (Ch1/Ch2 CC30) -> Turn off CUE LED
+IF M0 == B0 1E
+    IF M2 > 00
+        ASS G0 = 00
+        SND B0 15 00 +D10
+    END
+    BLOCK
+END
+
+IF M0 == B1 1E
+    IF M2 > 00
+        ASS G1 = 00
+        SND B1 15 00 +D10
+    END
+    BLOCK
+END
+
+# --- Reverse LED Toggle Control (Deck 1: G2 / Deck 2: G3, Ch1/Ch2 CC28) ---
+IF M0 == B0 1C
+    IF M2 > 00
+        IF G2 == 1F
+            ASS G2 = 0F
+            SND B0 1C 0F
+        ELSE
+            ASS G2 = 1F
+            SND B0 1C 1F
+        END
+    END
+    IF M2 == 00
+        IF G2 == 0F
+            SND B0 1C 0F +D10
+        END
+        IF G2 == 1F
+            SND B0 1C 1F +D10
+        END
+    END
+    BLOCK
+END
+
+IF M0 == B1 1C
+    IF M2 > 00
+        IF G3 == 1F
+            ASS G3 = 0F
+            SND B1 1C 0F
+        ELSE
+            ASS G3 = 1F
+            SND B1 1C 1F
+        END
+    END
+    IF M2 == 00
+        IF G3 == 0F
+            SND B1 1C 0F +D10
+        END
+        IF G3 == 1F
+            SND B1 1C 1F +D10
+        END
+    END
+    BLOCK
+END
+
+# --- Deck 1/2 Load (BANK A/F: BF 0C, BANK B/G: BF 0D) ---
+IF M0 == BF 0C
+    IF M2 > 00
+        ASS G0 = 00
+        ASS G2 = 1F
+        ASS G4 = 7F
+        SND B0 15 00 +D10
+        SND B0 1C 1F +D20
+        SND BF 0C 7F +D30
+    END
+    IF M2 == 00
+        IF G4 == 7F
+            SND BF 0C 7F +D10
+        END
+    END
+    BLOCK
+END
+
+IF M0 == BF 0D
+    IF M2 > 00
+        ASS G1 = 00
+        ASS G3 = 1F
+        ASS G5 = 7F
+        SND B1 15 00 +D10
+        SND B1 1C 1F +D20
+        SND BF 0D 7F +D30
+    END
+    IF M2 == 00
+        IF G5 == 7F
+            SND BF 0D 7F +D10
+        END
+    END
+    BLOCK
+END
+
+# --- Hold BANK C/H (BF 12) for 3 seconds to return to Sampler Mode ---
+IF M0 == BF 12
+    IF M2 > 00
+        ASS G6 = 01
+        MAT G7 = G7 + 1
+        IF G7 > 7F
+            ASS G7 = 01
+        END
+        SND F0 7D 7E G7 F7 +I +D3000
+    END
+    IF M2 == 00
+        ASS G6 = 00
+    END
+    BLOCK
+END
+
+# Execute Sampler Mode exit if BANK C/H is still held after 3 seconds
+IF M0 == F0 7D 7E
+    IF G6 == 01
+        IF M3 == G7
+            ASS G6 = 00
+            SND BF 0C 00 +D10
+            SND BF 0D 00 +D15
+            SND BF 15 00 +D20
+            SND BF 16 00 +D40
+            SND BF 17 00 +D60
+            SND BF 18 00 +D80
+            SND F0 00 20 7F 02 F7 +D120
+            SND F0 00 20 7F 12 F7 +D180
+        END
+    END
+    BLOCK
+END
+
+# Internal trigger: Initialize static LEDs, dynamic LEDs, and turn off unassigned pads
+IF M0 == F0 7D 7F
+    # Turn off BANK A/F and B/G on startup
+    SND BF 0C 00
+    SND BF 0D 00
+    # Deck 1 (Ch1: Sync = dim blue 1C, Reverse/Censor = dim white 1F)
+    SND B0 18 07
+    SND B0 19 07
+    SND B0 1A 06
+    SND B0 1B 06
+    IF G0 == 11
+        SND B0 15 11
+    END
+    IF G0 == 00
+        SND B0 15 00
+    END
+    SND B0 16 1C
+    SND B0 1C 1F
+    SND B0 1D 1F
+    # Deck 2 (Ch2: Sync = dim blue 1C, Reverse/Censor = dim white 1F)
+    SND B1 18 07
+    SND B1 19 07
+    SND B1 1A 06
+    SND B1 1B 06
+    IF G1 == 11
+        SND B1 15 11
+    END
+    IF G1 == 00
+        SND B1 15 00
+    END
+    SND B1 16 1C
+    SND B1 1C 1F
+    SND B1 1D 1F
+    # Deck 1 Pads (Ch5: Hot Cue off initially / Roll / Skip)
+    SND B4 14 00
+    SND B4 15 00
+    SND B4 16 00
+    SND B4 17 00
+    SND B4 1C 00
+    SND B4 1D 00
+    SND B4 1E 00
+    SND B4 1F 00
+    SND B4 3D 0C
+    SND B4 3E 0C
+    SND B4 3F 0C
+    SND B4 40 0C
+    SND B4 41 11
+    SND B4 42 11
+    SND B4 43 09
+    SND B4 44 09
+    # Deck 2 Pads (Ch6: Hot Cue off initially / Roll / Skip)
+    SND B5 14 00
+    SND B5 15 00
+    SND B5 16 00
+    SND B5 17 00
+    SND B5 1C 00
+    SND B5 1D 00
+    SND B5 1E 00
+    SND B5 1F 00
+    SND B5 3D 0C
+    SND B5 3E 0C
+    SND B5 3F 0C
+    SND B5 40 0C
+    SND B5 41 11
+    SND B5 42 11
+    SND B5 43 09
+    SND B5 44 09
+    # Slicer Pads (Ch16: dim cyan 18)
+    SND BF 15 18
+    SND BF 16 18
+    SND BF 17 18
+    SND BF 18 18
+    SND BF 19 18
+    SND BF 1A 18
+    SND BF 1B 18
+    SND BF 1C 18
+    SND BF 24 18
+    SND BF 25 18
+    SND BF 26 18
+    SND BF 27 18
+    SND BF 1D 18
+    SND BF 1E 18
+    SND BF 1F 18
+    SND BF 20 18
+    # Dynamic LEDs initial state: Play / Loop / Stems
+    SND B0 14 15 +D30
+    SND B1 14 15 +D30
+    SND B4 31 17 +D30
+    SND B4 32 17 +D30
+    SND B4 33 17 +D30
+    SND B4 34 17 +D30
+    SND B4 35 17 +D30
+    SND B4 36 17 +D30
+    SND B4 37 17 +D30
+    SND B4 38 17 +D30
+    SND B5 31 17 +D30
+    SND B5 32 17 +D30
+    SND B5 33 17 +D30
+    SND B5 34 17 +D30
+    SND B5 35 17 +D30
+    SND B5 36 17 +D30
+    SND B5 37 17 +D30
+    SND B5 38 17 +D30
+    SND B4 57 07 +D30
+    SND B4 59 07 +D30
+    SND B4 5B 07 +D30
+    SND B4 5D 07 +D30
+    SND B4 58 12 +D30
+    SND B4 5A 12 +D30
+    SND B4 5C 12 +D30
+    SND B4 5E 12 +D30
+    SND B5 57 07 +D30
+    SND B5 59 07 +D30
+    SND B5 5B 07 +D30
+    SND B5 5D 07 +D30
+    SND B5 58 12 +D30
+    SND B5 5A 12 +D30
+    SND B5 5C 12 +D30
+    SND B5 5E 12 +D30
+    # Turn off Hot Cue Shift layer (Deck 1 & 2)
+    SND B4 18 00 +D50
+    SND B4 19 00 +D50
+    SND B4 1A 00 +D50
+    SND B4 1B 00 +D50
+    SND B4 20 00 +D50
+    SND B4 21 00 +D50
+    SND B4 22 00 +D50
+    SND B4 23 00 +D50
+    SND B5 18 00 +D50
+    SND B5 19 00 +D50
+    SND B5 1A 00 +D50
+    SND B5 1B 00 +D50
+    SND B5 20 00 +D50
+    SND B5 21 00 +D50
+    SND B5 22 00 +D50
+    SND B5 23 00 +D50
+    # Turn off STEM Shift layer (PAD 2, 4, 6, 8, 10, 12)
+    SND B4 60 00 +D50
+    SND B5 60 00 +D50
+    SND B4 61 00 +D50
+    SND B5 61 00 +D50
+    SND B4 62 00 +D50
+    SND B5 62 00 +D50
+    BLOCK
+END
+
+BLOCK
