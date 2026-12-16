@@ -108,7 +108,7 @@ You can automate launching the AUM session and switching to djay Pro using the b
 
 #### Launch Demo
 
-<!-- PASTE_VIDEO_URL_HERE -->
+![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### Returning to Sampler Mode (Exit DJ Mode)
 
