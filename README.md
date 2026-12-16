@@ -57,7 +57,8 @@ SP404-djayPro-iOS-Bridge/
 ├── docs/
 │   └── images/                                      # Screenshots & workflow video
 ├── mapping/
-│   └── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # MIDI mapping for djay Pro
+│   ├── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # MIDI mapping for SP-404MKII
+│   └── AUM.djayMidiMapping                         # MIDI mapping for AUM (VALUE knob library scroll)
 ├── aum/
 │   └── SP-404MKII_djayPro_Bridge.aumproj           # Pre-configured AUM session
 └── streambyter/
@@ -68,15 +69,17 @@ SP404-djayPro-iOS-Bridge/
 ### Quick Setup
 
 1. **Download the files** from [Releases](../../releases) (or clone this repository).
-2. **Import the MIDI mapping into djay Pro:**
-   - Copy `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` to your iPad/iPhone via the **Files** app into `On My iPad` (or `On My iPhone`) > `djay` (or tap the file and choose **Share > djay**).
+2. **Import both MIDI mappings into djay Pro:**
+   - Copy `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` and `AUM.djayMidiMapping` to your iPad/iPhone via the **Files** app into `On My iPad` (or `On My iPhone`) > `djay` (or tap each file and choose **Share > djay**).
 3. **Connect your SP-404MKII** to your iPad/iPhone via USB.
 4. **Open the AUM session:**
    - Open `SP-404MKII_djayPro_Bridge.aumproj` in **AUM** (tap **Yes** when prompted `Open session?`).
    - Make sure **Background Audio** is enabled in AUM settings so the MIDI bridge stays active while djay Pro is in the foreground.
    - Your SP-404MKII will automatically switch into DJ Mode and initialize its pad LEDs.
 5. **Launch djay Pro:**
-   - Open **djay Pro** > **Settings** > **MIDI Devices** > select **SP-404MKII** > select `SP-404MKII_iOS_djay5.6.11`.
+   - Open **djay Pro** > **Settings** > **MIDI Devices**.
+   - Select **SP-404MKII** and assign `SP-404MKII_iOS_djay5.6.11`.
+   - Select **AUM** and assign `AUM` (required for `VALUE` knob library scrolling via `StreamByter @M2:1`).
    - You are ready to DJ!
 
 ### AUM Session & MIDI Routing Overview
@@ -85,7 +88,7 @@ The `.aumproj` file already includes all MIDI routing and StreamByter scripts sh
 
 | AUM Session (`DJ ENTER` / `DJ EXIT` Controls) | AUM MIDI Routing Matrix |
 | :---: | :---: |
-| ![AUM Session](./docs/images/IMG_0269.png) | ![AUM MIDI Routing](./docs/images/IMG_0270.png) |
+| ![AUM Session](./docs/images/aum_session.png) | ![AUM MIDI Routing](./docs/images/aum_midi_routing.png) |
 
 - **Channel 1 (`StreamByter @M1:1`):** `SP-404MKII` → `StreamByter @M1:1` → `SP-404MKII` (DJ Mode SysEx & custom LED feedback)
 - **Channel 2 (`StreamByter (Instrument) @M2:1`):** `SP-404MKII` → `StreamByter @M2:1` → `'AUM' Source` (VALUE knob library scroll)
@@ -101,10 +104,10 @@ You can automate launching the AUM session and switching to djay Pro using the b
 2. Add the shortcut to your Home Screen for one-tap startup.
 
 #### Shortcut Actions
-![Shortcut Recipe](./docs/images/IMG_0272.jpeg)
+![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
 #### Launch Demo
-<video src="./docs/images/ScreenRecording_12-16-2026 18-22-04_1.mov" controls width="100%"></video>
+[▶ Watch Launch Demo Video](./docs/images/shortcut_launch.mp4)
 
 ### Returning to Sampler Mode (Exit DJ Mode)
 
@@ -159,7 +162,8 @@ SP404-djayPro-iOS-Bridge/
 ├── docs/
 │   └── images/                                      # 画面キャプチャ・動作動画
 ├── mapping/
-│   └── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # djay Pro 用 MIDI マッピング
+│   ├── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # SP-404MKII 用 MIDI マッピング
+│   └── AUM.djayMidiMapping                         # AUM 用 MIDI マッピング（VALUE ノブ選曲用）
 ├── aum/
 │   └── SP-404MKII_djayPro_Bridge.aumproj           # ルーティング済み AUM セッション
 └── streambyter/
@@ -170,15 +174,17 @@ SP404-djayPro-iOS-Bridge/
 ### クイックセットアップ
 
 1. [Releases](../../releases) から必要なファイルをダウンロードします。
-2. **djay Pro に MIDI マッピングを導入:**
-   - **ファイル** アプリで `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` を「この iPad 内（またはこの iPhone 内）」> `djay` フォルダへ配置します（ファイルをタップして「共有 > djay」でも読み込み可能です）。
+2. **djay Pro に 2 つの MIDI マッピングを導入:**
+   - **ファイル** アプリで `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` と `AUM.djayMidiMapping` の 2 ファイルを「この iPad 内（またはこの iPhone 内）」> `djay` フォルダへ配置します（各ファイルをタップして「共有 > djay」でも読み込み可能です）。
 3. **SP-404MKII を USB 接続**します。
 4. **AUM セッションを開く:**
    - `SP-404MKII_djayPro_Bridge.aumproj` を **AUM** で開きます（`Open session?` の確認ダイアログが出たら **Yes** をタップ）。
    - djay Pro を前面に出してもブリッジが止まらないよう、AUM の設定で **Background Audio** がオンになっていることを確認してください。
    - セッション読み込みと同時に SP-404MKII が DJ モードへ移行し、パッド LED が初期化されます。
 5. **djay Pro を起動:**
-   - **djay Pro** の「設定」>「MIDI デバイス」から **SP-404MKII** を選び、`SP-404MKII_iOS_djay5.6.11` を選択すれば準備完了です。
+   - **djay Pro** の「設定」>「MIDI デバイス」を開きます。
+   - **SP-404MKII** を選び、`SP-404MKII_iOS_djay5.6.11` を割り当てます。
+   - **AUM** を選び、`AUM` を割り当てれば準備完了です（`StreamByter @M2:1` 経由の `VALUE` ノブ選曲に必要です）。
 
 ### AUM セッション＆MIDI ルーティング構成
 
@@ -186,7 +192,7 @@ SP404-djayPro-iOS-Bridge/
 
 | AUM セッション画面（`DJ ENTER` / `DJ EXIT`） | AUM MIDI Routing 配線図 |
 | :---: | :---: |
-| ![AUM Session](./docs/images/IMG_0269.png) | ![AUM MIDI Routing](./docs/images/IMG_0270.png) |
+| ![AUM Session](./docs/images/aum_session.png) | ![AUM MIDI Routing](./docs/images/aum_midi_routing.png) |
 
 - **Channel 1 (`StreamByter @M1:1`):** `SP-404MKII` → `StreamByter @M1:1` → `SP-404MKII`（DJ モード切替 SysEx・独自 LED 制御）
 - **Channel 2 (`StreamByter (Instrument) @M2:1`):** `SP-404MKII` → `StreamByter @M2:1` → `'AUM' Source`（VALUE ノブによる選曲スクロール）
@@ -202,10 +208,10 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 2. 作成したショートカットをホーム画面に追加すれば、ワンタップで起動できます。
 
 #### ショートカット構成画面
-![Shortcut Recipe](./docs/images/IMG_0272.jpeg)
+![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
 #### 起動デモ
-<video src="./docs/images/shortcut_launch.mp4" controls width="100%"></video>
+[▶ 起動デモ動画を見る](./docs/images/shortcut_launch.mp4)
 
 ### サンプラーモードへの復帰（DJ モード終了）
 
