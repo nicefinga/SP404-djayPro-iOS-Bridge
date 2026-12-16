@@ -202,7 +202,7 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 2. 作成したショートカットをホーム画面に追加すれば、ワンタップで起動できます。
 
 #### ショートカット構成画面
-![Shortcut Recipe](./docs/images/shortcut_recipe.png)
+![Shortcut Recipe](./docs/images/IMG_0272.png)
 
 #### 起動デモ
 <video src="./docs/images/shortcut_launch.mp4" controls width="100%"></video>
