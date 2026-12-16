@@ -101,7 +101,7 @@ You can automate launching the AUM session and switching to djay Pro using the b
 2. Add the shortcut to your Home Screen for one-tap startup.
 
 #### Shortcut Actions
-![Shortcut Recipe](./docs/images/shortcut_recipe.png)
+![Shortcut Recipe](./docs/images/IMG_0272.jpeg)
 
 #### Launch Demo
 <video src="./docs/images/ScreenRecording_12-16-2026 18-22-04_1.mov" controls width="100%"></video>
