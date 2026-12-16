@@ -85,7 +85,7 @@ The `.aumproj` file already includes all MIDI routing and StreamByter scripts sh
 
 | AUM Session (`DJ ENTER` / `DJ EXIT` Controls) | AUM MIDI Routing Matrix |
 | :---: | :---: |
-| ![AUM Session](./docs/images/aum_session.png) | ![AUM MIDI Routing](./docs/images/aum_midi_routing.png) |
+| ![AUM Session](./docs/images/IMG_0269.png) | ![AUM MIDI Routing](./docs/images/IMG_0270.png) |
 
 - **Channel 1 (`StreamByter @M1:1`):** `SP-404MKII` → `StreamByter @M1:1` → `SP-404MKII` (DJ Mode SysEx & custom LED feedback)
 - **Channel 2 (`StreamByter (Instrument) @M2:1`):** `SP-404MKII` → `StreamByter @M2:1` → `'AUM' Source` (VALUE knob library scroll)
