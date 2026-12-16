@@ -37,7 +37,7 @@ This project unlocks the SP-404MKII's hidden DJ controller mode (via SysEx) on i
 - USB cable connecting SP-404MKII and iPad / iPhone
 
 #### Required Apps
-- [djay Pro](https://apps.apple.com/app/djay-dj-app-ai-mixer/id450527929) (Algoriddim)
+- [djay Pro](https://apps.apple.com/app/djay-dj-app-ai-mixer/id450527929) (Algoriddim — A djay PRO subscription may be required to use MIDI mappings)
 - [AUM - Audio Mixer](https://apps.apple.com/app/aum-audio-mixer/id1055636344) (Kymatica)
 - [StreamByter](https://apps.apple.com/app/streambyter/id1398712641) (Audeonic Apps — used as AUv3 inside AUM)
 
@@ -68,11 +68,12 @@ SP404-djayPro-iOS-Bridge/
 
 ### Quick Setup
 
-1. **Download the files** from [Releases](../../releases) (or clone this repository).
+1. **Download the files:** Clone this repository or download it via **Code > Download ZIP**.
 2. **Import both MIDI mappings into djay Pro:**
    - Copy `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` and `AUM.djayMidiMapping` to your iPad/iPhone via the **Files** app into `On My iPad` (or `On My iPhone`) > `djay` (or tap each file and choose **Share > djay**).
 3. **Connect your SP-404MKII** to your iPad/iPhone via USB.
 4. **Open the AUM session:**
+   - Place `SP-404MKII_djayPro_Bridge.aumproj` in `On My iPad > AUM` using the **Files** app (the Shortcut also points to this location).
    - Open `SP-404MKII_djayPro_Bridge.aumproj` in **AUM** (tap **Yes** when prompted `Open session?`).
    - Make sure **Background Audio** is enabled in AUM settings so the MIDI bridge stays active while djay Pro is in the foreground.
    - Your SP-404MKII will automatically switch into DJ Mode and initialize its pad LEDs.
@@ -110,6 +111,7 @@ You can automate launching the AUM session and switching to djay Pro using the b
 > *Note:* The Shortcuts app may display the file name as `.aumproj.aumproj`; this is a display quirk and does not affect operation.
 
 #### Launch Demo
+
 ![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### Returning to Sampler Mode (Exit DJ Mode)
@@ -117,6 +119,14 @@ You can automate launching the AUM session and switching to djay Pro using the b
 You can exit DJ Mode and restore normal SP-404MKII operation in either of two ways:
 - **Hardware shortcut:** Press and hold **`BANK C/H`** for **3 seconds**.
 - **AUM UI:** Open the first StreamByter instance (`StreamByter @M1:1`) in AUM and tap **`DJ_EXIT`**. (Tap **`DJ_ENTER`** to re-enter DJ Mode at any time.)
+
+> **Note:** The `BANK C/H` 3-second hold is handled by StreamByter inside AUM. If AUM is closed, the hold no longer works, so always return to Sampler Mode with `DJ_EXIT` or the hold before closing AUM. If you reconnect the SP-404MKII later, tap `DJ_ENTER`.
+
+### Differences from the Windows Version
+
+- Track title / BPM are not shown on the SP-404MKII display.
+- Closing djay does not automatically return the SP-404MKII to Sampler Mode.
+- `BANK A/F` and `BANK B/G` LEDs light when pressed and do not reflect whether a track was actually loaded.
 
 ### License
 
@@ -145,7 +155,7 @@ This project is licensed under the MIT License — see the [LICENSE](./LICENSE) 
 - SP-404MKII と iPad / iPhone を接続する USB ケーブル
 
 #### 必要なアプリ
-- [djay Pro](https://apps.apple.com/app/djay-dj-app-ai-mixer/id450527929)（Algoriddim）
+- [djay Pro](https://apps.apple.com/app/djay-dj-app-ai-mixer/id450527929)（Algoriddim — MIDI マッピングの利用には djay の PRO が必要な場合があります）
 - [AUM - Audio Mixer](https://apps.apple.com/app/aum-audio-mixer/id1055636344)（Kymatica）
 - [StreamByter](https://apps.apple.com/app/streambyter/id1398712641)（Audeonic Apps — AUM 内で AUv3 として動作）
 
@@ -176,11 +186,12 @@ SP404-djayPro-iOS-Bridge/
 
 ### クイックセットアップ
 
-1. [Releases](../../releases) から必要なファイルをダウンロードします。
+1. **ファイルを入手:** このリポジトリをクローンするか、**Code > Download ZIP** からダウンロードします。
 2. **djay Pro に 2 つの MIDI マッピングを導入:**
    - **ファイル** アプリで `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` と `AUM.djayMidiMapping` の 2 ファイルを「この iPad 内（またはこの iPhone 内）」> `djay` フォルダへ配置します（各ファイルをタップして「共有 > djay」でも読み込み可能です）。
 3. **SP-404MKII を USB 接続**します。
 4. **AUM セッションを開く:**
+   - **ファイル** アプリで `SP-404MKII_djayPro_Bridge.aumproj` を「この iPad 内 > AUM」フォルダへ置きます（ショートカットから開く場合もこの場所を指定します）。
    - `SP-404MKII_djayPro_Bridge.aumproj` を **AUM** で開きます（`Open session?` の確認ダイアログが出たら **Yes** をタップ）。
    - djay Pro を前面に出してもブリッジが止まらないよう、AUM の設定で **Background Audio** がオンになっていることを確認してください。
    - セッション読み込みと同時に SP-404MKII が DJ モードへ移行し、パッド LED が初期化されます。
@@ -217,6 +228,7 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 > ※ ショートカット上ではファイル名が `.aumproj.aumproj` と表示されることがありますが、表示上の問題で動作には影響しません。
 
 #### 起動デモ
+
 ![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### サンプラーモードへの復帰（DJ モード終了）
@@ -224,6 +236,14 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 DJ モードを終了して通常の SP-404MKII へ戻す方法は 2 通りあります。
 - **本体ショートカット:** **`BANK C/H`** を **3 秒間長押し**する。
 - **AUM 画面から操作:** AUM 内の 1 つ目の StreamByter（`StreamByter @M1:1`）を開き、**`DJ_EXIT`** をタップする（再度 DJ モードに入りたいときは **`DJ_ENTER`** をタップ）。
+
+> **ご注意:** `BANK C/H` の 3 秒長押しは AUM 内の StreamByter が処理しています。AUM を終了すると長押しで戻れなくなるため、AUM を閉じる前に必ず `DJ_EXIT` か長押しでサンプラーモードへ戻してください。また、SP-404MKII を後から接続し直したときは `DJ_ENTER` をタップしてください。
+
+### Windows 版との違い
+
+- 本体画面に曲名・BPM は表示されません。
+- djay を閉じても自動でサンプラーモードに戻りません。
+- `BANK A/F`・`B/G` の LED は押すと点灯し、実際に曲が読み込まれたかは反映しません。
 
 ### ライセンス
 
