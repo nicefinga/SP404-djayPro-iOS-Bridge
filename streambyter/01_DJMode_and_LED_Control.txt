@@ -222,7 +222,7 @@ IF M0 == F0 7D 7F
     # Turn off BANK A/F and B/G on startup
     SND BF 0C 00
     SND BF 0D 00
-    # Deck 1 (Ch1: Sync = dim blue 1C, Reverse/Censor = dim white 1F)
+    # Deck 1 (Ch1: Sync = dim light blue 1C, Reverse/Censor = dim white 1F)
     SND B0 18 07
     SND B0 19 07
     SND B0 1A 06
@@ -236,7 +236,7 @@ IF M0 == F0 7D 7F
     SND B0 16 1C
     SND B0 1C 1F
     SND B0 1D 1F
-    # Deck 2 (Ch2: Sync = dim blue 1C, Reverse/Censor = dim white 1F)
+    # Deck 2 (Ch2: Sync = dim light blue 1C, Reverse/Censor = dim white 1F)
     SND B1 18 07
     SND B1 19 07
     SND B1 1A 06
@@ -284,7 +284,7 @@ IF M0 == F0 7D 7F
     SND B5 42 11
     SND B5 43 09
     SND B5 44 09
-    # Slicer Pads (Ch16: dim cyan 18)
+    # Slicer Pads (Ch16: dim purple 18)
     SND BF 15 18
     SND BF 16 18
     SND BF 17 18
