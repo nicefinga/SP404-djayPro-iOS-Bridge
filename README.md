@@ -55,7 +55,7 @@ SP404-djayPro-iOS-Bridge/
 ├── README.md
 ├── LICENSE
 ├── docs/
-│   └── images/                                      # Screenshots & workflow video
+│   └── images/                                      # Screenshots
 ├── mapping/
 │   ├── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # MIDI mapping for SP-404MKII
 │   └── AUM.djayMidiMapping                         # MIDI mapping for AUM (VALUE knob library scroll)
@@ -107,7 +107,8 @@ You can automate launching the AUM session and switching to djay Pro using the b
 ![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
 #### Launch Demo
-[▶ Watch Launch Demo Video](./docs/images/shortcut_launch.mp4)
+
+<!-- PASTE_VIDEO_URL_HERE -->
 
 ### Returning to Sampler Mode (Exit DJ Mode)
 
@@ -160,7 +161,7 @@ SP404-djayPro-iOS-Bridge/
 ├── README.md
 ├── LICENSE
 ├── docs/
-│   └── images/                                      # 画面キャプチャ・動作動画
+│   └── images/                                      # 画面キャプチャ
 ├── mapping/
 │   ├── SP-404MKII_iOS_djay5.6.11.djayMidiMapping   # SP-404MKII 用 MIDI マッピング
 │   └── AUM.djayMidiMapping                         # AUM 用 MIDI マッピング（VALUE ノブ選曲用）
@@ -211,7 +212,8 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 ![Shortcut Recipe](./docs/images/shortcut_recipe.png)
 
 #### 起動デモ
-[▶ 起動デモ動画を見る](./docs/images/shortcut_launch.mp4)
+
+<!-- PASTE_VIDEO_URL_HERE -->
 
 ### サンプラーモードへの復帰（DJ モード終了）
 
