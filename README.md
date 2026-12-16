@@ -68,7 +68,7 @@ SP404-djayPro-iOS-Bridge/
 
 ### Quick Setup
 
-1. **Download the files:** Clone this repository or download it via **Code > Download ZIP**.
+1. **Download the files:** Download the 3 files from [Releases](../../releases) (or clone this repository / download via **Code > Download ZIP**).
 2. **Import both MIDI mappings into djay Pro:**
    - Copy `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` and `AUM.djayMidiMapping` to your iPad/iPhone via the **Files** app into `On My iPad` (or `On My iPhone`) > `djay` (or tap each file and choose **Share > djay**).
 3. **Connect your SP-404MKII** to your iPad/iPhone via USB.
@@ -186,7 +186,7 @@ SP404-djayPro-iOS-Bridge/
 
 ### クイックセットアップ
 
-1. **ファイルを入手:** このリポジトリをクローンするか、**Code > Download ZIP** からダウンロードします。
+1. **ファイルを入手:** [Releases](../../releases) から 3 つのファイルをダウンロードします（またはこのリポジトリをクローン／**Code > Download ZIP** からダウンロード）。
 2. **djay Pro に 2 つの MIDI マッピングを導入:**
    - **ファイル** アプリで `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` と `AUM.djayMidiMapping` の 2 ファイルを「この iPad 内（またはこの iPhone 内）」> `djay` フォルダへ配置します（各ファイルをタップして「共有 > djay」でも読み込み可能です）。
 3. **SP-404MKII を USB 接続**します。
