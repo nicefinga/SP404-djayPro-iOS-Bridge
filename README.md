@@ -213,7 +213,7 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 
 #### 起動デモ
 
-<!-- PASTE_VIDEO_URL_HERE -->
+![Shortcut Launch Demo](./docs/images/shortcut_launch.gif)
 
 ### サンプラーモードへの復帰（DJ モード終了）
 
