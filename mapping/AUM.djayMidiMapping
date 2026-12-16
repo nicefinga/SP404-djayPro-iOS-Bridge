@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>controls</key>
+	<array>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>musicLibrary.libraryDown</string>
+			<key>midiChannel</key>
+			<integer>15</integer>
+			<key>midiData</key>
+			<integer>100</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+		<dict>
+			<key>controlType</key>
+			<string>button</string>
+			<key>keyPath</key>
+			<string>musicLibrary.libraryUp</string>
+			<key>midiChannel</key>
+			<integer>15</integer>
+			<key>midiData</key>
+			<integer>101</integer>
+			<key>midiMessageType</key>
+			<integer>3</integer>
+		</dict>
+	</array>
+	<key>editor</key>
+	<string>djay-5.6.11</string>
+	<key>endpointName</key>
+	<string>AUM</string>
+	<key>schemeVersion</key>
+	<integer>1</integer>
+	<key>version</key>
+	<integer>0</integer>
+</dict>
+</plist>
