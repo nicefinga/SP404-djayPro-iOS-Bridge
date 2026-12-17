@@ -84,7 +84,7 @@ SP404-djayPro-iOS-Bridge/
      - **AUM:** `AUM` (required for `VALUE` knob library scrolling via `StreamByter @M2:1`)
    - You are ready to DJ!
 
-> **Initial djay Pro Setting for Censor (`Shift + PAD 11`):**
+> **Initial djay Pro Setting for Censor (`REVERSE + PAD 9` / `PAD 11`):**
 > Because Instant FX slot assignments and HOLD state are stored in the djay Pro app rather than in the `.djayMidiMapping` file, configure the following once in djay Pro:
 > 1. Open the **FX** panel > **Instant FX**.
 > 2. Assign **Censor** to **Instant FX 8** (the 8th slot).
@@ -210,7 +210,7 @@ SP404-djayPro-iOS-Bridge/
      - **AUM:** `AUM`（`StreamByter @M2:1` 経由の `VALUE` ノブ選曲に必要です）
    - これで準備完了です！
 
-> **Censor（`Shift + PAD 11`）を使うための初回設定:**
+> **Censor（`REVERSE` ＋ `PAD 9`／`PAD 11`）を使うための初回設定:**
 > Instant FX のエフェクト割り当てと HOLD 状態は `.djayMidiMapping` ファイルには保存されないため、初回のみ djay Pro 側で以下を設定してください。
 > 1. **FX** パネル ＞ **Instant FX** を開きます。
 > 2. **Instant FX 8**（8 番目のスロット）に **Censor** を割り当てます。
