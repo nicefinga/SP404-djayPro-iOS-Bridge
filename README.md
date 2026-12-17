@@ -42,7 +42,7 @@ This project unlocks the SP-404MKII's hidden DJ controller mode (via SysEx) on i
 - [StreamByter](https://apps.apple.com/app/streambyter/id1398712641) (Audeonic Apps — used as AUv3 inside AUM)
 
 #### Tested Environment
-- **iPadOS:** 27.2.1
+- **iPadOS / iOS:** iPadOS 27.2.1 / iOS 27.3
 - **djay Pro:** 5.6.11
 - **SP-404MKII System Program:** Ver. 5.52 (Default MIDI settings)
 
@@ -73,14 +73,15 @@ SP404-djayPro-iOS-Bridge/
    - Copy `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` and `AUM.djayMidiMapping` to your iPad/iPhone via the **Files** app into `On My iPad` (or `On My iPhone`) > `djay` (or tap each file and choose **Share > djay**).
 3. **Connect your SP-404MKII** to your iPad/iPhone via USB.
 4. **Open the AUM session:**
-   - Place `SP-404MKII_djayPro_Bridge.aumproj` in `On My iPad > AUM` using the **Files** app (the Shortcut also points to this location).
+   - Place `SP-404MKII_djayPro_Bridge.aumproj` in `On My iPad` (or `On My iPhone`) > `AUM` using the **Files** app (the Shortcut also points to this location).
+     - *Tip:* Right after a fresh install of AUM, the `AUM` folder may not appear in the **Files** app. Long-press the downloaded `.aumproj` file > tap **Move** > type `AUM` in the search bar to reveal the folder and move the file there. Once moved, the `AUM` folder will remain visible.
    - Open `SP-404MKII_djayPro_Bridge.aumproj` in **AUM** (tap **Yes** when prompted `Open session?`).
    - Make sure **Background Audio** is enabled in AUM settings so the MIDI bridge stays active while djay Pro is in the foreground.
    - Your SP-404MKII will automatically switch into DJ Mode and initialize its pad LEDs.
 5. **Launch djay Pro:**
-   - Open **djay Pro** > **Settings** > **MIDI Devices**.
-   - Select **SP-404MKII** and assign `SP-404MKII_iOS_djay5.6.11`.
-   - Select **AUM** and assign `AUM` (required for `VALUE` knob library scrolling via `StreamByter @M2:1`).
+   - Open **djay Pro** > **Settings** > **MIDI Devices** and verify that both mappings are assigned (they are normally auto-assigned once the AUM session is loaded; select them manually if not):
+     - **SP-404MKII:** `SP-404MKII_iOS_djay5.6.11`
+     - **AUM:** `AUM` (required for `VALUE` knob library scrolling via `StreamByter @M2:1`)
    - You are ready to DJ!
 
 ### AUM Session & MIDI Routing Overview
@@ -161,7 +162,7 @@ This project is licensed under the MIT License — see the [LICENSE](./LICENSE) 
 - [StreamByter](https://apps.apple.com/app/streambyter/id1398712641)（Audeonic Apps — AUM 内で AUv3 として動作）
 
 #### 動作検証環境
-- **iPadOS:** 27.2.1
+- **iPadOS / iOS:** iPadOS 27.2.1 / iOS 27.3
 - **djay Pro:** 5.6.11
 - **SP-404MKII システム・プログラム:** Ver. 5.52（本体 MIDI 設定はデフォルトのまま）
 
@@ -192,14 +193,16 @@ SP404-djayPro-iOS-Bridge/
    - **ファイル** アプリで `SP-404MKII_iOS_djay5.6.11.djayMidiMapping` と `AUM.djayMidiMapping` の 2 ファイルを「この iPad 内（またはこの iPhone 内）」> `djay` フォルダへ配置します（各ファイルをタップして「共有 > djay」でも読み込み可能です）。
 3. **SP-404MKII を USB 接続**します。
 4. **AUM セッションを開く:**
-   - **ファイル** アプリで `SP-404MKII_djayPro_Bridge.aumproj` を「この iPad 内 > AUM」フォルダへ置きます（ショートカットから開く場合もこの場所を指定します）。
+   - **ファイル** アプリで `SP-404MKII_djayPro_Bridge.aumproj` を「この iPad 内（またはこの iPhone 内）」> `AUM` フォルダへ置きます（ショートカットから開く場合もこの場所を指定します）。
+     - *補足:* AUM を新規インストールした直後は、**ファイル** アプリに `AUM` フォルダが表示されないことがあります。その場合は、ダウンロードした `.aumproj` ファイルを **長押し > 移動** と進み、検索欄に `AUM` と入力するとフォルダが表示されて移動できます（一度移動すれば、以降は通常のフォルダ一覧にも表示されるようになります）。
    - `SP-404MKII_djayPro_Bridge.aumproj` を **AUM** で開きます（`Open session?` の確認ダイアログが出たら **Yes** をタップ）。
    - djay Pro を前面に出してもブリッジが止まらないよう、AUM の設定で **Background Audio** がオンになっていることを確認してください。
    - セッション読み込みと同時に SP-404MKII が DJ モードへ移行し、パッド LED が初期化されます。
 5. **djay Pro を起動:**
-   - **djay Pro** の「設定」>「MIDI デバイス」を開きます。
-   - **SP-404MKII** を選び、`SP-404MKII_iOS_djay5.6.11` を割り当てます。
-   - **AUM** を選び、`AUM` を割り当てれば準備完了です（`StreamByter @M2:1` 経由の `VALUE` ノブ選曲に必要です）。
+   - **djay Pro** の「設定」>「MIDI デバイス」を開き、2 つのマッピングが割り当てられていることを確認します（AUM セッションの読み込み後であれば基本的に自動で割り当てられます。未選択の場合のみ手動で選んでください）。
+     - **SP-404MKII:** `SP-404MKII_iOS_djay5.6.11`
+     - **AUM:** `AUM`（`StreamByter @M2:1` 経由の `VALUE` ノブ選曲に必要です）
+   - これで準備完了です！
 
 ### AUM セッション＆MIDI ルーティング構成
 
