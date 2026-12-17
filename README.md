@@ -84,6 +84,12 @@ SP404-djayPro-iOS-Bridge/
      - **AUM:** `AUM` (required for `VALUE` knob library scrolling via `StreamByter @M2:1`)
    - You are ready to DJ!
 
+> **Initial djay Pro Setting for Censor (`Shift + PAD 11`):**
+> Because Instant FX slot assignments and HOLD state are stored in the djay Pro app rather than in the `.djayMidiMapping` file, configure the following once in djay Pro:
+> 1. Open the **FX** panel > **Instant FX**.
+> 2. Assign **Censor** to **Instant FX 8** (the 8th slot).
+> 3. Turn **HOLD** **OFF** so Censor stays active only while you hold the pad.
+
 ### AUM Session & MIDI Routing Overview
 
 The `.aumproj` file already includes all MIDI routing and StreamByter scripts shown below:
@@ -203,6 +209,12 @@ SP404-djayPro-iOS-Bridge/
      - **SP-404MKII:** `SP-404MKII_iOS_djay5.6.11`
      - **AUM:** `AUM`（`StreamByter @M2:1` 経由の `VALUE` ノブ選曲に必要です）
    - これで準備完了です！
+
+> **Censor（`Shift + PAD 11`）を使うための初回設定:**
+> Instant FX のエフェクト割り当てと HOLD 状態は `.djayMidiMapping` ファイルには保存されないため、初回のみ djay Pro 側で以下を設定してください。
+> 1. **FX** パネル ＞ **Instant FX** を開きます。
+> 2. **Instant FX 8**（8 番目のスロット）に **Censor** を割り当てます。
+> 3. パッドを押している間だけ効くように、Instant FX の **HOLD** を **オフ** にします。
 
 ### AUM セッション＆MIDI ルーティング構成
 
