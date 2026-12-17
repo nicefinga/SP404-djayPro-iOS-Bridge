@@ -116,11 +116,12 @@ You can automate launching the AUM session and switching to djay Pro using the b
 
 ### Returning to Sampler Mode (Exit DJ Mode)
 
-You can exit DJ Mode and restore normal SP-404MKII operation in either of two ways:
+You can exit DJ Mode and restore normal SP-404MKII operation in any of three ways:
 - **Hardware shortcut:** Press and hold **`BANK C/H`** for **3 seconds**.
 - **AUM UI:** Open the first StreamByter instance (`StreamByter @M1:1`) in AUM and **double-tap `DJ_EXIT`**. (**Double-tap `DJ_ENTER`** to re-enter DJ Mode at any time.)
+- **Unplug the USB cable:** Physically disconnecting the USB cable from your iPad / iPhone also returns the SP-404MKII to normal Sampler Mode at any time.
 
-> **Note:** The `BANK C/H` 3-second hold is handled by StreamByter inside AUM. If AUM is closed, the hold no longer works, so always return to Sampler Mode with `DJ_EXIT` or the hold before closing AUM. If you reconnect the SP-404MKII later, double-tap `DJ_ENTER`.
+> **Note:** The `BANK C/H` 3-second hold is handled by StreamByter inside AUM. If AUM is closed first, the hold will no longer work, so use `DJ_EXIT` or the hold before closing AUM if you want to switch back while staying connected via USB (even if you have already closed AUM, unplugging the USB cable will restore Sampler Mode). If you reconnect the SP-404MKII later, double-tap `DJ_ENTER`.
 
 ### Differences from the Windows Version
 
@@ -233,11 +234,12 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 
 ### サンプラーモードへの復帰（DJ モード終了）
 
-DJ モードを終了して通常の SP-404MKII へ戻す方法は 2 通りあります。
+DJ モードを終了して通常の SP-404MKII へ戻す方法は 3 通りあります。
 - **本体ショートカット:** **`BANK C/H`** を **3 秒間長押し**する。
 - **AUM 画面から操作:** AUM 内の 1 つ目の StreamByter（`StreamByter @M1:1`）を開き、**`DJ_EXIT`** を**ダブルタップ**する（再度 DJ モードに入りたいときは **`DJ_ENTER`** を**ダブルタップ**）。
+- **USB ケーブルを抜く:** iPad / iPhone から USB ケーブルを物理的に外すことでも、いつでも通常のサンプラーモードへ戻ります。
 
-> **ご注意:** `BANK C/H` の 3 秒長押しは AUM 内の StreamByter が処理しています。AUM を終了すると長押しで戻れなくなるため、AUM を閉じる前に必ず `DJ_EXIT` か長押しでサンプラーモードへ戻してください。また、SP-404MKII を後から接続し直したときは `DJ_ENTER` をダブルタップしてください。
+> **ご注意:** `BANK C/H` の 3 秒長押しは AUM 内の StreamByter が処理しています。先に AUM を終了すると長押しでは戻れなくなるため、USB 接続したまま復帰したい場合は AUM を閉じる前に `DJ_EXIT` か長押しで戻してください（すでに AUM を閉じてしまった場合でも、USB ケーブルを抜けば元に戻ります）。また、SP-404MKII を後から接続し直したときは `DJ_ENTER` をダブルタップしてください。
 
 ### Windows 版との違い
 
