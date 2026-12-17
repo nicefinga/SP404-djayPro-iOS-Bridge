@@ -29,6 +29,8 @@ This project unlocks the SP-404MKII's hidden DJ controller mode (via SysEx) on i
 - **Custom LED State Management:** Handles hardware LEDs that djay Pro does not maintain natively (CUE, Reverse toggle, Deck Load indicators, and dimming/turning off unassigned Shift pads).
 - **Full 2-Deck Control:** Transport, Pitch Bend / Speed, Key / Match Key, Reverse, Instant FX, 8 Hot Cues (+ Shift Clear), Auto Loop (1/4–32 beats), Bounce Loop (Roll), Beat Jump, 4-Track Neural Mix (Mute & Solo), and 8-Slice Slicer.
 
+For full pad layouts and mode-by-mode controls, refer to the User Manual (PDF) included in GitHub Releases (`SP-404MKII_djay_Pro_iOS_User_Manual_EN_v1.0.0.pdf`).
+
 ### Requirements & Tested Environment
 
 #### Hardware
@@ -54,6 +56,8 @@ This project unlocks the SP-404MKII's hidden DJ controller mode (via SysEx) on i
 SP404-djayPro-iOS-Bridge/
 ├── README.md
 ├── LICENSE
+├── SP-404MKII_djay_Pro_iOS_User_Manual_JP_v1.0.0.pdf   # User Manual (Japanese)
+├── SP-404MKII_djay_Pro_iOS_User_Manual_EN_v1.0.0.pdf   # User Manual (English)
 ├── docs/
 │   └── images/                                      # Screenshots
 ├── mapping/
@@ -155,6 +159,8 @@ This project is licensed under the MIT License — see the [LICENSE](./LICENSE) 
 - **独自 LED 状態管理:** djay Pro 標準では制御しきれない LED（CUE、Reverse トグル、Deck Load 表示、未使用 Shift レイヤーの消灯など）を StreamByter 側で補完しています。
 - **2 デッキの主要機能を網羅:** トランスポート、ピッチベンド／スピード調整、キー／Match Key、Reverse、Instant FX、Hot Cue 1〜8（＋Shift 消去）、Auto Loop（1/4〜32 拍）、Bounce Loop（Roll）、Beat Jump、4 トラック Neural Mix（Mute / Solo）、8 スライス Slicer に対応。
 
+各パッドモードの詳細な操作方法・パッド配列については、GitHub Releases に同梱の操作マニュアル（PDF：`SP-404MKII_djay_Pro_iOS_User_Manual_JP_v1.0.0.pdf`）を参照してください。
+
 ### 必要な環境・動作検証済みバージョン
 
 #### ハードウェア
@@ -180,6 +186,8 @@ This project is licensed under the MIT License — see the [LICENSE](./LICENSE) 
 SP404-djayPro-iOS-Bridge/
 ├── README.md
 ├── LICENSE
+├── SP-404MKII_djay_Pro_iOS_User_Manual_JP_v1.0.0.pdf   # 操作マニュアル（日本語）
+├── SP-404MKII_djay_Pro_iOS_User_Manual_EN_v1.0.0.pdf   # 操作マニュアル（英語）
 ├── docs/
 │   └── images/                                      # 画面キャプチャ
 ├── mapping/
