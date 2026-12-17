@@ -118,9 +118,9 @@ You can automate launching the AUM session and switching to djay Pro using the b
 
 You can exit DJ Mode and restore normal SP-404MKII operation in either of two ways:
 - **Hardware shortcut:** Press and hold **`BANK C/H`** for **3 seconds**.
-- **AUM UI:** Open the first StreamByter instance (`StreamByter @M1:1`) in AUM and tap **`DJ_EXIT`**. (Tap **`DJ_ENTER`** to re-enter DJ Mode at any time.)
+- **AUM UI:** Open the first StreamByter instance (`StreamByter @M1:1`) in AUM and **double-tap `DJ_EXIT`**. (**Double-tap `DJ_ENTER`** to re-enter DJ Mode at any time.)
 
-> **Note:** The `BANK C/H` 3-second hold is handled by StreamByter inside AUM. If AUM is closed, the hold no longer works, so always return to Sampler Mode with `DJ_EXIT` or the hold before closing AUM. If you reconnect the SP-404MKII later, tap `DJ_ENTER`.
+> **Note:** The `BANK C/H` 3-second hold is handled by StreamByter inside AUM. If AUM is closed, the hold no longer works, so always return to Sampler Mode with `DJ_EXIT` or the hold before closing AUM. If you reconnect the SP-404MKII later, double-tap `DJ_ENTER`.
 
 ### Differences from the Windows Version
 
@@ -235,9 +235,9 @@ iPadOS / iOS 標準の **ショートカット** アプリを使うと、AUM セ
 
 DJ モードを終了して通常の SP-404MKII へ戻す方法は 2 通りあります。
 - **本体ショートカット:** **`BANK C/H`** を **3 秒間長押し**する。
-- **AUM 画面から操作:** AUM 内の 1 つ目の StreamByter（`StreamByter @M1:1`）を開き、**`DJ_EXIT`** をタップする（再度 DJ モードに入りたいときは **`DJ_ENTER`** をタップ）。
+- **AUM 画面から操作:** AUM 内の 1 つ目の StreamByter（`StreamByter @M1:1`）を開き、**`DJ_EXIT`** を**ダブルタップ**する（再度 DJ モードに入りたいときは **`DJ_ENTER`** を**ダブルタップ**）。
 
-> **ご注意:** `BANK C/H` の 3 秒長押しは AUM 内の StreamByter が処理しています。AUM を終了すると長押しで戻れなくなるため、AUM を閉じる前に必ず `DJ_EXIT` か長押しでサンプラーモードへ戻してください。また、SP-404MKII を後から接続し直したときは `DJ_ENTER` をタップしてください。
+> **ご注意:** `BANK C/H` の 3 秒長押しは AUM 内の StreamByter が処理しています。AUM を終了すると長押しで戻れなくなるため、AUM を閉じる前に必ず `DJ_EXIT` か長押しでサンプラーモードへ戻してください。また、SP-404MKII を後から接続し直したときは `DJ_ENTER` をダブルタップしてください。
 
 ### Windows 版との違い
 
